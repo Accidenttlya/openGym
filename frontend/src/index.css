@@ -4900,9 +4900,9 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 /* ---------------------------------------------------------- brand lockup -- */
 /* AXIS Plus wordmark: neutral lettering, with the plus tied to the active accent. */
 .brand-lockup{display:inline-flex;align-items:center;gap:.035em;font-weight:750;letter-spacing:-.055em;line-height:1;white-space:nowrap;unicode-bidi:isolate;direction:ltr}
-.brand-lockup-mark{display:block;width:1.12em;height:1.12em;flex:none;margin-inline-end:.18em;overflow:visible}
+.brand-lockup-mark{display:block;width:1.28em;height:1.32em;flex:none;margin-inline-end:.18em;overflow:visible}
 .brand-lockup-word{color:var(--label)}
-.brand-lockup-plus{color:var(--acc);font-weight:650;margin-inline-start:.015em}
+.brand-lockup-plus{color:#ff5a1f;font-weight:650;margin-inline-start:.015em}
 
 
 /* Add set / Warm-up / Remove: 44px tall, the leading glyph on the card's content edge; wrapped siblings share the same edge */
