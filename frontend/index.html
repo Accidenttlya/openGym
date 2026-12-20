@@ -10,6 +10,10 @@
   // i18n-core RTL_LANGS is the runtime source of truth — keep this list in sync.
   try {
     var s = JSON.parse(localStorage.getItem('gym_state_v1') || '{}');
+    var accentMap = { brand:'#a3e635', lime:'#30d158', sky:'#0a84ff', orange:'#ff9f0a', violet:'#bf5af2', pink:'#ff375f', red:'#ff453a', teal:'#40c8e0', gold:'#ffd60a' };
+    var customAccent = typeof s.accentCustom === 'string' && /^#[0-9a-f]{6}$/i.test(s.accentCustom) ? s.accentCustom : null;
+    var bootAccent = s.accent === 'custom' ? (customAccent || '#a3e635') : (accentMap[s.accent] || '#a3e635');
+    document.documentElement.style.setProperty('--boot-accent', bootAccent);
     var browserLang = (navigator.language || '').slice(0, 2).toLowerCase().replace('iw', 'he');
     var l = s.lang || (browserLang === 'ar' || browserLang === 'fa' || browserLang === 'he' ? browserLang : 'en');
     document.documentElement.lang = l;
@@ -105,7 +109,7 @@
       <path d="M8 73 Q25 66 42 71"/>
       <path d="M58 71 Q75 66 92 73"/>
     </g>
-    <path d="M82 10 V30 M72 20 H92" fill="none" stroke="#a3e635" stroke-width="6" stroke-linecap="round"/>
+    <path d="M82 10 V30 M72 20 H92" fill="none" stroke="var(--boot-accent, #a3e635)" stroke-width="6" stroke-linecap="round"/>
   </svg>
   <button id="boot-skip" class="skip" type="button">Skip</button>
 </div>
