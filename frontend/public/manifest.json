@@ -1,7 +1,7 @@
 {
-  "name": "openGym",
-  "short_name": "openGym",
-  "description": "Personal gym & body weight tracker",
+  "name": "AXIS Plus",
+  "short_name": "AXIS Plus",
+  "description": "The Science of Strength.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
