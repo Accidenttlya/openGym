@@ -1,10 +1,8 @@
 import { registerPlugin } from '@capacitor/core'
 
-// The boot screen in index.html: markup and CSS only, so the web image's CSP needs no new hash.
-// It goes once the app can draw, or on a script error before that, so it never lifts forever.
-// Never mid-move: the logo first finishes building (about 0.7 s), and once the bar is going up
-// and down it leaves when the bar is back on the floor, not halfway through a rep.
-const BUILT_MS = 700, REP_DELAY_MS = 750, REP_MS = 1250
+// The HTML launch screen gives the AXIS Plus mark a brief reveal while the first view prepares.
+// It remains skippable and never delays a slow load: if the app takes longer than the reveal,
+// it disappears as soon as the app is ready.
 
 export function bootWait(t, reduced) {
   if (reduced || !Number.isFinite(t)) return 0
@@ -16,17 +14,18 @@ export function hideBoot(e) {
   const b = document.getElementById('boot')
   if (!b || b.dataset.leaving) return
   b.dataset.leaving = '1'
-  let wait = 0
-  if (!(e instanceof Event)) {
-    try {
-      const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-      wait = bootWait(Number(b.querySelector('.db')?.getAnimations?.()[0]?.currentTime), reduced)
-    } catch { wait = 0 }
-  }
-  setTimeout(() => {
+  let finished = false
+  const leave = () => {
+    if (finished) return
+    finished = true
     b.className = 'out'
-    setTimeout(() => b.remove(), 260)
-  }, wait)
+    setTimeout(() => b.remove(), 380)
+  }
+  const skip = document.getElementById('boot-skip')
+  if (skip) skip.addEventListener('click', leave, { once: true })
+  const started = Number(window.__axisBootStartedAt) || Date.now()
+  const remaining = Math.max(0, 3000 - (Date.now() - started))
+  setTimeout(leave, remaining)
 }
 
 // The phone's own launch screen stays up until the page has painted the boot screen, so the
