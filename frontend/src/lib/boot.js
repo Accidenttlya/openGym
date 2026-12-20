@@ -18,6 +18,7 @@ function wireBootSkip() {
   if (!b || !skip || skip.dataset.wired) return
   skip.dataset.wired = '1'
   skip.addEventListener('click', () => {
+    if (b.__axisHideTimer) clearTimeout(b.__axisHideTimer)
     b.dataset.leaving = '1'
     b.className = 'out'
     setTimeout(() => b.remove(), 380)
@@ -39,9 +40,11 @@ export function hideBoot(e) {
     b.className = 'out'
     setTimeout(() => b.remove(), 380)
   }
+  // An error event must keep the existing immediate error/boot handoff behaviour.
+  if (typeof Event !== 'undefined' && e instanceof Event) return leave()
   const started = Number(window.__axisBootStartedAt) || Date.now()
   const remaining = Math.max(0, 3000 - (Date.now() - started))
-  setTimeout(leave, remaining)
+  b.__axisHideTimer = setTimeout(leave, remaining)
 }
 
 // The phone's own launch screen stays up until the page has painted the boot screen, so the
