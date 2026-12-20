@@ -1,21 +1,17 @@
-// AXIS Plus identity. The mark is a custom A: open legs, a continuous centre spine,
-// a split lower arc, and a theme-coloured plus. The plus follows the user's accent.
-const MARK = (
-  <>
-    <path d="M13 88 42 15 Q50 -2 58 15 L87 88" />
-    <path d="M50 5 V96" />
-    <path d="M8 73 Q25 66 42 71" />
-    <path d="M58 71 Q75 66 92 73" />
-  </>
-)
-
-export function BrandMark({ height = 24, color = '#fff', className, style }) {
+// AXIS Plus emblem, traced from the approved master mark.
+// The white A is built from two tapered blades, a continuous centre line and a
+// shallow crossing arc. The orange plus is a fixed brand colour, not a theme accent.
+export function BrandMark({ height = 24, color = '#f4f4f4', className, style }) {
   return (
-    <svg className={className} viewBox="0 0 100 100" width={height} height={height}
-      fill="none" stroke={color} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round"
+    <svg className={className} viewBox="0 0 176 182" width={height} height={height}
       aria-hidden="true" focusable="false" style={{ flex: 'none', overflow: 'visible', ...style }}>
-      {MARK}
-      <path d="M82 10 V30 M72 20 H92" stroke="var(--acc, #a3e635)" strokeWidth="6" />
+      <g fill={color}>
+        <polygon points="33,138 82,36 82,76 57,138" />
+        <polygon points="94,36 143,138 119,138 94,76" />
+      </g>
+      <path d="M88 20 V162" fill="none" stroke={color} strokeWidth="2.7" />
+      <path d="M28 88 Q88 147 149 88" fill="none" stroke={color} strokeWidth="2.8" />
+      <path d="M127 55 V36 M117.5 45.5 H136.5" fill="none" stroke="#ff5a1f" strokeWidth="4.4" strokeLinecap="square" />
     </svg>
   )
 }
@@ -23,7 +19,7 @@ export function BrandMark({ height = 24, color = '#fff', className, style }) {
 export default function BrandLogo({ size = 34, as: Tag = 'span', className = '', style }) {
   return (
     <Tag className={('brand-lockup ' + className).trim()} dir="ltr" style={{ fontSize: size, ...style }}>
-      <BrandMark height={1.12} className="brand-lockup-mark" />
+      <BrandMark height={1.28} className="brand-lockup-mark" />
       <span className="brand-lockup-word">AXIS</span><span className="brand-lockup-plus">+</span>
     </Tag>
   )
